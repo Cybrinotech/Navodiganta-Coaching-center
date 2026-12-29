@@ -877,3 +877,27 @@ a.btn:hover{
     font-size:13px;
   }
 }
+
+
+/* Mobile Hero Banner */
+@media screen and (max-width: 768px) {
+
+  .hero {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+
+    aspect-ratio: 941 / 1672;
+
+    background-image: url("banner.mobile.png");
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+  }
+
+  /* Banner text is already inside the image */
+  .hero .hero-content {
+    display: none;
+  }
+}
+
