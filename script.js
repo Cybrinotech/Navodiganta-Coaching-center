@@ -1,30 +1,69 @@
-const pages=[...document.querySelectorAll('.page')];
-    const navButtons=[...document.querySelectorAll('[data-page]')];
-    const navLinks=document.getElementById('navLinks');
-    const hamburger=document.getElementById('hamburger');
-    function showPage(id){
-      pages.forEach(p=>p.classList.toggle('active',p.id===id));
-      document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+const pages = [...document.querySelectorAll('.page')];
+const navButtons = [...document.querySelectorAll('[data-page]')];
+const navLinks = document.getElementById('navLinks');
+const hamburger = document.getElementById('hamburger');
+
+function showPage(id) {
+  const targetPage = pages.find(page => page.id === id);
+  if (!targetPage) return;
+
+  pages.forEach(page => page.classList.toggle('active', page.id === id));
+  document.querySelectorAll('.nav-link[data-page]').forEach(link => {
+    link.classList.toggle('active', link.dataset.page === id);
+  });
+  if (navLinks) navLinks.classList.remove('open');
+  if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+navButtons.forEach(button => {
+  button.addEventListener('click', () => showPage(button.dataset.page));
+});
+
+if (hamburger && navLinks) {
+  hamburger.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', String(isOpen));
+  });
+  navLinks.addEventListener('click', event => {
+    if (event.target.closest('a[href]')) {
       navLinks.classList.remove('open');
-      window.scrollTo({top:0,behavior:'smooth'});
+      hamburger.setAttribute('aria-expanded', 'false');
     }
-    navButtons.forEach(btn=>btn.addEventListener('click',()=>showPage(btn.dataset.page)));
-    hamburger.addEventListener('click',()=>navLinks.classList.toggle('open'));
+  });
+}
+
+// Direct links such as index.html#about open the matching SPA section.
+function syncPageFromHash() {
+  const requestedPage = window.location.hash.slice(1);
+  if (pages.some(page => page.id === requestedPage)) showPage(requestedPage);
+}
+window.addEventListener('hashchange', syncPageFromHash);
+syncPageFromHash();
 
     const details={
       jibon:{title:'জীবন বর্মন — Head of the Institute',body:'<p>নবদিগন্ত কোচিং সেন্টারের প্রধান হিসেবে তিনি শিক্ষার্থীদের নিয়মিত, মানসম্মত ও ফলপ্রসূ পাঠদানের মাধ্যমে আত্মবিশ্বাসী করে তুলতে কাজ করেন।</p><ul><li>ক্লাস পরিচালনা ও একাডেমিক পরিকল্পনা</li><li>প্রগ্রেস রিপোর্ট ও নিয়মিত মূল্যায়ন তদারকি</li><li>দুর্বল শিক্ষার্থীদের জন্য বিশেষ গাইডলাইন</li><li>শিক্ষার্থী ও অভিভাবকদের সঙ্গে নিয়মিত যোগাযোগ</li></ul>'},
       dhananjay:{title:'ধনঞ্জয় বর্মণ — Assistant Teacher',body:'<p>বিষয়ভিত্তিক সহায়তা, নিয়মিত অনুশীলন এবং দুর্বল শিক্ষার্থীদের বিশেষ যত্নের মাধ্যমে শিক্ষার্থীদের অগ্রগতি নিশ্চিত করেন।</p><ul><li>দৈনিক অনুশীলন ও সন্দেহ নিরসন</li><li>ক্লাস টেস্ট প্রস্তুতি</li><li>সহজ ভাষায় বিষয় ব্যাখ্যা</li></ul>'},
       rafikul:{title:'রফিকুল হক — Assistant Teacher',body:'<p>সহজ ভাষায় পড়ানো, নিয়মিত মূল্যায়ন এবং স্টাডি ম্যাটেরিয়ালের মাধ্যমে শিক্ষার্থীদের শেখার পথকে আরও কার্যকর করে তোলেন।</p><ul><li>স্টাডি ম্যাটেরিয়াল সহায়তা</li><li>নিয়মিত রিভিশন</li><li>বোর্ড প্রস্তুতির গাইডলাইন</li></ul>'}
     };
-    const modal=document.getElementById('teacherModal');
-    document.querySelectorAll('.details-btn').forEach(btn=>btn.addEventListener('click',()=>{
-      const d=details[btn.dataset.teacher];
-      document.getElementById('modalTitle').textContent=d.title;
-      document.getElementById('modalBody').innerHTML=d.body;
-      modal.classList.add('show');
-    }));
-    document.getElementById('modalClose').addEventListener('click',()=>modal.classList.remove('show'));
-    modal.addEventListener('click',(e)=>{if(e.target===modal) modal.classList.remove('show')});
+    const modal = document.getElementById('teacherModal');
+    if (modal) {
+      document.querySelectorAll('.details-btn').forEach(btn => btn.addEventListener('click', () => {
+        const detail = details[btn.dataset.teacher];
+        if (!detail) return;
+        const modalTitle = document.getElementById('modalTitle');
+        const modalBody = document.getElementById('modalBody');
+        if (modalTitle) modalTitle.textContent = detail.title;
+        if (modalBody) modalBody.innerHTML = detail.body;
+        modal.classList.add('show');
+      }));
+
+      const modalClose = document.getElementById('modalClose');
+      if (modalClose) modalClose.addEventListener('click', () => modal.classList.remove('show'));
+      modal.addEventListener('click', event => {
+        if (event.target === modal) modal.classList.remove('show');
+      });
+    }
 
     const applyForm = document.getElementById('applyForm');
 
