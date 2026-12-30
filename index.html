@@ -21,12 +21,13 @@
         <img src="logo.webp" alt="নবদিগন্ত কোচিং সেন্টার লোগো" class="brand-logo" loading="eager" />
         <span class="brand-title">নবদিগন্ত কোচিং সেন্টার</span>
       </button>
-      <button class="hamburger" id="hamburger" aria-label="মেনু">☰</button>
+      <button class="hamburger" id="hamburger" type="button" aria-label="মেনু" aria-controls="navLinks" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks">
         <button class="nav-link active" data-page="home">হোম</button>
         <button class="nav-link" data-page="about">আমাদের সম্পর্কে</button>
         <button class="nav-link" data-page="courses">কোর্সসমূহ</button>
         <button class="nav-link" data-page="features">সুবিধাসমূহ</button>
+        <a class="nav-link" href="notice.html">নোটিশ</a>
         <button class="nav-link" data-page="contact">যোগাযোগ</button>
         <button class="nav-cta" data-page="contact">🎓 ভর্তি চলছে</button>
       </nav>
@@ -179,13 +180,15 @@
   <span class="study-mini-btn">Study Now</span>
 </article>
 
-<!-- Class Test -->
-<article class="gallery-card has-image">
+<!-- Class Test: the entire card opens the standalone test page -->
+<a class="gallery-card has-image gallery-card-link"
+   href="test.html"
+   aria-label="ক্লাস টেস্ট বিভাগ খুলুন">
   <img src="gallery-test.webp"
        alt="ক্লাস টেস্ট"
        loading="lazy">
-  <div class="gallery-caption">ক্লাস টেস্ট</div>
-</article>
+  <span class="gallery-caption">ক্লাস টেস্ট</span>
+</a>
 
 <!-- Success Moments -->
 <article class="gallery-card has-image">
@@ -349,7 +352,7 @@
       <div class="section"><div class="container contact-layout">
         <div class="contact-card">
           <h3>যোগাযোগ তথ্য</h3>
-          <p><b>ঠিকানা:</b> কিশামত করলা (দোলের পাঠ), Dinhata, India, 736135</p>
+          <p><b>ঠিকানা:</b> কিশামত করলা (দোলের পাঠ), Dinhata, India, 736168</p>
           <p><b>মোবাইল:</b> +91 86532 58887</p>
           <p>
   <b>ই-মেইল:</b>
@@ -361,7 +364,7 @@
   title="নবদিগন্ত কোচিং সেন্টার লোকেশন"
   loading="lazy"
   referrerpolicy="no-referrer-when-downgrade"
-  src="https://www.google.com/maps?q=Kishamat%20Karla%20Doler%20Path%2C%20Dinhata%2C%20India%2C%20736135&output=embed">
+  src="https://www.google.com/maps?q=Kishamat%20Karla%20Doler%20Path%2C%20Dinhata%2C%20India%2C%20736168&output=embed">
 </iframe>
 
 <div class="map-actions">
@@ -407,12 +410,12 @@
             <p><b>Business WhatsApp:</b> +91 86532 58887</p>
         </div>
       </div>
-      <div><h3 class="footer-title">Quick Links</h3><div class="footer-links"><button class="footer-link" data-page="home">হোম</button><button class="footer-link" data-page="about">আমাদের সম্পর্কে</button><button class="footer-link" data-page="courses">কোর্সসমূহ</button><button class="footer-link" data-page="features">সুবিধাসমূহ</button><button class="footer-link" data-page="contact">যোগাযোগ</button></div></div>
+      <div><h3 class="footer-title">Quick Links</h3><div class="footer-links"><button class="footer-link" data-page="home">হোম</button><button class="footer-link" data-page="about">আমাদের সম্পর্কে</button><button class="footer-link" data-page="courses">কোর্সসমূহ</button><button class="footer-link" data-page="features">সুবিধাসমূহ</button><a class="footer-link" href="notice.html">নোটিশ</a><button class="footer-link" data-page="contact">যোগাযোগ</button></div></div>
       <div><h3 class="footer-title">Social Links</h3><p> শিক্ষার আলো ছড়িয়ে দিতে আমরা সবসময় আপনার পাশে — আমাদের সাথে যুক্ত থাকুন <br> Follow Us On </p><div class="socials">
           <a class="social fb" href="https://www.facebook.com/share/1J6nj59dWC/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.2h2.1V5.1c-.36-.05-1.6-.16-3.04-.16-3 0-5.06 1.83-5.06 5.2v2.86H4.6v3.48H8V24h4.1v-7.52h3.2l.51-3.48H12.1v-2.52c0-1 .28-1.68 1.9-1.68Z"/></svg>
           </a>
-          <a class="social yt" href="#" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
+          <a class="social yt" href="#" aria-label="YouTube" title="YouTube">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.12C19.55 3.6 12 3.6 12 3.6s-7.55 0-9.4.48A3 3 0 0 0 .5 6.2 31.1 31.1 0 0 0 0 12a31.1 31.1 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.12c1.85.48 9.4.48 9.4.48s7.55 0 9.4-.48a3 3 0 0 0 2.1-2.12A31.1 31.1 0 0 0 24 12a31.1 31.1 0 0 0-.5-5.8ZM9.6 15.43V8.57L15.85 12 9.6 15.43Z"/></svg>
           </a>
           <a class="social ig" href="https://www.instagram.com/nabadiganta_coaching_centre?igsh=OGljODZleG50ZTNn" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">
@@ -451,3 +454,4 @@
   
 </body>
 </html>
+
