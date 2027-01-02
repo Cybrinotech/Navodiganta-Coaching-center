@@ -164,20 +164,25 @@
         <div class="gallery-caption">ক্লাসরুম পরিবেশ</div>
       </article>
 
-      <article class="gallery-card has-image">
+      <a class="gallery-card has-image gallery-card-link"
+         href="coaching-gallery.html"
+         aria-label="কোচিং সেন্টারের ছবি ও ভিডিও দেখুন">
         <img src="gallery-center.webp" alt="কোচিং সেন্টার" loading="lazy">
-        <div class="gallery-caption">কোচিং সেন্টার</div>
-      </article>
+        <span class="gallery-caption">কোচিং সেন্টার</span>
+      </a>
 
       
 <!-- Study Material -->
 <article class="gallery-card has-image study-gallery-card"
-         onclick="openPage('study')">
+         onclick="openPage('study')" role="link" tabindex="0"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openPage('study');}">
   <img src="gallery-study.webp"
        alt="স্টাডি ম্যাটেরিয়াল"
        loading="lazy">
-  <div class="gallery-caption">স্টাডি ম্যাটেরিয়াল</div>
-  <span class="study-mini-btn">Study Now</span>
+  <div class="gallery-card-footer">
+    <div class="gallery-caption">স্টাডি ম্যাটেরিয়াল</div>
+    <span class="study-mini-btn">Study Now <span aria-hidden="true">→</span></span>
+  </div>
 </article>
 
 <!-- Class Test: the entire card opens the standalone test page -->
@@ -191,12 +196,14 @@
 </a>
 
 <!-- Success Moments -->
-<article class="gallery-card has-image">
+<a class="gallery-card has-image gallery-card-link"
+   href="achievements.html"
+   aria-label="আমাদের ছাত্রছাত্রীদের সাফল্য ও অর্জন দেখুন">
   <img src="gallery-success.webp"
        alt="সাফল্যের মুহূর্ত"
        loading="lazy">
-  <div class="gallery-caption">সাফল্যের মুহূর্ত</div>
-</article>
+  <span class="gallery-caption">সাফল্যের মুহূর্ত</span>
+</a>
 
     </div>
   </div>
@@ -410,8 +417,8 @@
             <p><b>Business WhatsApp:</b> +91 86532 58887</p>
         </div>
       </div>
-      <div><h3 class="footer-title">Quick Links</h3><div class="footer-links"><button class="footer-link" data-page="home">হোম</button><button class="footer-link" data-page="about">আমাদের সম্পর্কে</button><button class="footer-link" data-page="courses">কোর্সসমূহ</button><button class="footer-link" data-page="features">সুবিধাসমূহ</button><a class="footer-link" href="notice.html">নোটিশ</a><button class="footer-link" data-page="contact">যোগাযোগ</button></div></div>
-      <div><h3 class="footer-title">Social Links</h3><p> শিক্ষার আলো ছড়িয়ে দিতে আমরা সবসময় আপনার পাশে — আমাদের সাথে যুক্ত থাকুন <br> Follow Us On </p><div class="socials">
+      <div class="footer-column footer-quick-links"><h3 class="footer-title">Quick Links</h3><div class="footer-links"><button class="footer-link" data-page="home">হোম</button><button class="footer-link" data-page="about">আমাদের সম্পর্কে</button><button class="footer-link" data-page="courses">কোর্সসমূহ</button><button class="footer-link" data-page="features">সুবিধাসমূহ</button><a class="footer-link" href="notice.html">নোটিশ</a><button class="footer-link" data-page="contact">যোগাযোগ</button></div></div>
+      <div class="footer-column footer-social-links"><h3 class="footer-title">Social Links</h3><p> শিক্ষার আলো ছড়িয়ে দিতে আমরা সবসময় আপনার পাশে — আমাদের সাথে যুক্ত থাকুন <br> Follow Us On </p><div class="socials">
           <a class="social fb" href="https://www.facebook.com/share/1J6nj59dWC/" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M14 8.2h2.1V5.1c-.36-.05-1.6-.16-3.04-.16-3 0-5.06 1.83-5.06 5.2v2.86H4.6v3.48H8V24h4.1v-7.52h3.2l.51-3.48H12.1v-2.52c0-1 .28-1.68 1.9-1.68Z"/></svg>
           </a>
@@ -428,7 +435,7 @@
           
         </div></div>
     </div>
-    <div class="container copyright">© 2026 নবদিগন্ত কোচিং সেন্টার । সকল অধিকার সংরক্ষিত</div>
+    <div class="container copyright">© 2027 নবদিগন্ত কোচিং সেন্টার । সকল অধিকার সংরক্ষিত</div>
   </footer>
 
   <a
